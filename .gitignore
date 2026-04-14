@@ -1,0 +1,5 @@
+/node_modules
+/BigFile.txt
+/copyBigFile.txt
+/outputBigFile.txt
+/package-lock.json
