@@ -9,6 +9,10 @@ const cluster = require("cluster");
 const http    = require("http");
 const os      = require("os");
 const numCpus = os.cpus().length;
+// Master
+cluster.on('message', (worker, message) => {
+    console.log(message);
+});
 // console.log("Cluster Object : ",cluster);
 if(cluster.isPrimary){
     console.log(`Master ${process.pid} is running`);
@@ -29,6 +33,7 @@ if(cluster.isPrimary){
     http.createServer((req, res) => {
         res.writeHead(200);
         res.end(`Handled by worker ${process.pid}\n`);
+        process.send({ msg: "hello", pid:process.pid });
     }).listen(3000);
 
     console.log(`Worker ${process.pid} started`);
